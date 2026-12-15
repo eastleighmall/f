@@ -1,0 +1,25 @@
+EASTLEIGH WHOLESALERS — GOOGLE SIGN-IN
+
+The customer sign-in screen now includes a "Continue with Google" button.
+It uses the existing Supabase client configuration and does not replace email/password login.
+
+Before testing:
+1. In Supabase Dashboard, Authentication → URL Configuration → Redirect URLs,
+   add this exact URL:
+   https://eastleighmall.github.io/Eastleigh-Wholesaler/
+2. Confirm Authentication → Sign In / Providers → Google is enabled and has
+   the Google OAuth Client ID and Client Secret saved.
+3. Confirm the Google OAuth client in Google Cloud has this authorized JavaScript origin:
+   https://eastleighmall.github.io
+4. Confirm its authorized redirect URI is the exact Callback URL shown in Supabase's
+   Google provider settings (the Supabase /auth/v1/callback URL).
+5. Upload all files in this ZIP to the existing GitHub repository, replacing the
+   matching files while keeping the assets folder and all other existing files.
+6. Open the live site in a private/incognito window and test "Continue with Google".
+
+Important:
+- Do not put the Google Client Secret in website files or GitHub.
+- The Google Client Secret belongs only in Supabase.
+- Keep the existing Supabase URL and publishable/anon key in supabase-config.js.
+- Email/password login remains available.
+- Admin login remains email/password and is not changed.
